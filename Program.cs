@@ -34,7 +34,7 @@ app.MapGet("/api/material-requests/{id:guid}", IResult (Guid id) =>
 app.MapGet("/", () => Results.Content("""
 <!doctype html><html lang="ru"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parts Unlimited — учебный портал</title>
+<title>Parts Unlimited Learning — учебный портал</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:#183447;font:16px/1.6 system-ui,sans-serif}
 main{max-width:1000px;margin:auto;padding:56px 24px}header{background:#163647;color:white;padding:36px;border-radius:24px}
