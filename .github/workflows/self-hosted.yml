@@ -1,0 +1,21 @@
+name: Self-hosted runner demonstration
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.actor == github.repository_owner
+    runs-on: [self-hosted, lab-builder]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Show installed SDK
+        run: dotnet --info
+      - name: Restore and build
+        run: dotnet build Lab.Web.csproj --configuration Release
+      - name: Run acceptance tests
+        run: python acceptance_tests.py

@@ -1,0 +1,23 @@
+name: Prepare lab issues
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: lab-issue-seeding
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Create labels, milestones, issues and hierarchy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python seed_issues.py
