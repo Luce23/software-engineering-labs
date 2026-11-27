@@ -81,9 +81,10 @@ class XmlResult(unittest.TextTestResult):
     def stopTest(self, test):
         case = ET.SubElement(self.xml, "testcase", name=str(test),
                              time=f"{time.monotonic() - self.started:.3f}")
-        for failed_test, detail in self.failures + self.errors:
-            if failed_test is test:
-                ET.SubElement(case, "failure").text = detail
+        for kind, outcomes in (("failure", self.failures), ("error", self.errors)):
+            for failed_test, detail in outcomes:
+                if failed_test is test or getattr(failed_test, "test_case", None) is test:
+                    ET.SubElement(case, kind).text = detail
         super().stopTest(test)
 
     def __init__(self, *args, **kwargs):
@@ -93,6 +94,7 @@ class XmlResult(unittest.TextTestResult):
 
 if __name__ == "__main__":
     Path("artifacts").mkdir(exist_ok=True)
+    Path("artifacts/test-results.xml").unlink(missing_ok=True)
     env = dict(os.environ, ASPNETCORE_URLS=BASE, ASPNETCORE_ENVIRONMENT="Production")
     with open("artifacts/application.log", "w", encoding="utf-8") as log:
         app = subprocess.Popen(["dotnet", "bin/Release/net10.0/Lab.Web.dll"], env=env,
