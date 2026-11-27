@@ -20,6 +20,15 @@ HTTP-тесты запускают настоящий собранный сер�
 
 ## Подтверждение
 
+27.11.2026 подтверждены два успешных запуска:
+
+| Запуск | Коммит | Триггер | Тесты | Время |
+| --- | --- | --- | --- | --- |
+| [Build and test 1](https://github.com/Luce23/software-engineering-labs/actions/runs/46016122564) | 2c045b1 | push с добавлением workflow | 8 тестов, 0 ошибок | 25 с |
+| [Build and test 2](https://github.com/Luce23/software-engineering-labs/actions/runs/46016552139) | dbbb5a1 | push после правки заголовка страницы | 8 тестов, 0 ошибок | 40 с |
+
+Во втором запуске опубликован артефакт application-and-test-results размером 56,7 КБ с приложением, журналом и XML-отчётом. Ручной генератор учебных задач также завершился успешно: [Prepare lab issues 1](https://github.com/Luce23/software-engineering-labs/actions/runs/46016218803).
+
 - [Actions](https://github.com/Luce23/software-engineering-labs/actions)
 - [CI workflow](../.github/workflows/ci.yml)
 - [Исходный код](../Program.cs)

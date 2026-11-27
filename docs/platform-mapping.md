@@ -11,9 +11,9 @@
 | Epic → Feature → PBI → Task | Issues с метками типа и parent/sub-issues | Иерархия реализует смысл, но не наследует типы рабочего процесса Azure |
 | Areas / команды | Метки team:* и поле Team | Это учебные группы работ, не созданные реальные GitHub Teams |
 | Iterations | Iteration-поля Projects + milestones | Milestone хранит дату окончания; полноценную шкалу дат задаёт Projects |
-| Remaining work / Activity | Числовое поле Hours, поле Activity и описание Issues | Поля GitHub не рассчитывают отпуск сотрудника автоматически |
+| Remaining work / Activity | Числовое поле Estimate в часах; Activity указана в описании Issues | Поля GitHub не рассчитывают отпуск сотрудника автоматически |
 | Capacity / Days off | Явный расчёт в planning.md | Прямой перенос панели Azure Capacity не выполняется |
-| Kanban, QA, WIP, expedite | Board: статусы, лимит колонки, поле Priority | Doing/Done моделируется отдельными статусами; Definition of Done описан в документации |
+| Kanban, QA, WIP, expedite | Board: статусы, лимит QA = 1, метка expedite | Внутри QA нет подколонок Doing/Done Azure; критерий готовности записан в описании статуса |
 | Dashboard / Queries | Сохранённые представления и Insights | Отдельная панель виджетов Azure не переносится буквально |
 | Наследуемый My Scrum, Ticket ID | Пользовательское поле Ticket ID | GitHub не воспроизводит механизм наследования процессов Scrum Azure |
 | Delivery Plans | Roadmap с датами и группировкой по Team | Даты и зависимости согласуются в учебном плане |
