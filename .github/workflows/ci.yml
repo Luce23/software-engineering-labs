@@ -26,25 +26,15 @@ jobs:
       - name: Build ASP.NET application
         run: dotnet build Lab.Web.csproj --configuration Release --no-restore
       - name: Run HTTP acceptance tests
+        id: tests
         run: python acceptance_tests.py
+      - name: Publish test results to Summary
+        if: always()
+        run: python publish_test_report.py
+        env:
+          TEST_STEP_OUTCOME: ${{ steps.tests.outcome }}
       - name: Publish application
         run: dotnet publish Lab.Web.csproj --configuration Release --no-build --output artifacts/publish
-      - name: Publish build summary
-        if: always()
-        shell: python
-        run: |
-          import os
-          from pathlib import Path
-          from xml.etree import ElementTree as ET
-          report = Path('artifacts/test-results.xml')
-          text = '## ASP.NET build and HTTP tests\n'
-          if report.exists():
-              root = ET.parse(report).getroot()
-              text += f"Tests: {root.get('tests')}; failures: {root.get('failures')}; errors: {root.get('errors')}.\n"
-          else:
-              text += 'Test report was not produced; inspect the job logs.\n'
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              summary.write(text)
       - name: Upload application, logs and test report
         if: always()
         uses: actions/upload-artifact@v7

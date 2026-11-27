@@ -18,4 +18,17 @@ jobs:
       - name: Restore and build
         run: dotnet build Lab.Web.csproj --configuration Release
       - name: Run acceptance tests
+        id: tests
         run: python acceptance_tests.py
+      - name: Publish test results to Summary
+        if: always()
+        run: python publish_test_report.py
+        env:
+          TEST_STEP_OUTCOME: ${{ steps.tests.outcome }}
+      - name: Upload test report and application log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: self-hosted-test-results
+          path: artifacts/
+          retention-days: 14
